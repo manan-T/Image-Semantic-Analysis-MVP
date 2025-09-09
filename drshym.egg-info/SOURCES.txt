@@ -1,0 +1,10 @@
+README.md
+pyproject.toml
+drshym/__init__.py
+drshym.egg-info/PKG-INFO
+drshym.egg-info/SOURCES.txt
+drshym.egg-info/dependency_links.txt
+drshym.egg-info/requires.txt
+drshym.egg-info/top_level.txt
+tests/test_loaders.py
+tests/test_schema.py

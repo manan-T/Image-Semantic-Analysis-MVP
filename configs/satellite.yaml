@@ -1,0 +1,6 @@
+encoder: clip_vit_b32
+segmenter: deeplabv3
+tile: 512
+overlap: 64
+crs: keep
+metrics: [iou_buildings, f1_roads]

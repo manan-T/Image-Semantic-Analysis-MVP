@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "drshym"
+version = "0.1.0"
+description = "DrShym MVP: image semantic analysis – ingest + schema + loaders"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.7",
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "pydicom>=2.4",
+    "rasterio>=1.3",
+    "opencv-python-headless>=4.9",
+    "tqdm>=4.66",
+]
+
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "ruff>=0.5",
+]
+
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.setuptools]
+packages = ["drshym"]
+include-package-data = true

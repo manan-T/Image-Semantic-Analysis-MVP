@@ -1,0 +1,8 @@
+encoder: dino_v2_small
+segmenter: unet
+image_window: lung
+augment: heavy
+loss: dice_ce
+metrics: [dice, miou, sensitivity]
+policy:
+require_reviewer_for_clinical_flags: true
