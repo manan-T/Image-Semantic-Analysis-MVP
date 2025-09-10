@@ -1,0 +1,18 @@
+name: medical
+num_classes: 2
+# Point this to your Day‑1 output folder that contains records.jsonl
+records_jsonl: ${hydra:runtime.cwd}/data/processed/medical/records.jsonl
+val_records_jsonl: ${hydra:runtime.cwd}/data/processed/medical/records_val.jsonl
+
+seg_image_key: provenance.path
+seg_mask_key: null            # no masks in your JSONL
+generate_synthetic_mask: true
+
+encoder: dino_v2_small
+segmenter: unet
+image_window: lung
+augment: heavy
+loss: dice_ce
+metrics: [dice, miou, sensitivity]
+policy:
+require_reviewer_for_clinical_flags: true

@@ -1,3 +1,0 @@
-encoder: clip_vit_b32
-object_detector: yolo_v8n
-metrics: [ap50, ap75]

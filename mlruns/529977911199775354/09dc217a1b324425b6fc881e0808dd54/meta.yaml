@@ -1,0 +1,14 @@
+artifact_uri: file:///home/manan/mtiwari3/DrShym/mlruns/529977911199775354/09dc217a1b324425b6fc881e0808dd54/artifacts
+end_time: 1757458913922
+entry_point_name: ''
+experiment_id: '529977911199775354'
+lifecycle_stage: active
+run_id: 09dc217a1b324425b6fc881e0808dd54
+run_name: zealous-wolf-546
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1757458811029
+status: 3
+tags: []
+user_id: manan

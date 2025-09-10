@@ -1,0 +1,11 @@
+name: industrial
+num_classes: 2
+records_jsonl: ${hydra:runtime.cwd}/data/processed/industrial/records_det.jsonl
+
+det_image_key: image_path  
+det_boxes_key: boxes
+det_labels_key: labels
+
+encoder: clip_vit_b32
+object_detector: yolo_v8n
+metrics: [ap50, ap75]

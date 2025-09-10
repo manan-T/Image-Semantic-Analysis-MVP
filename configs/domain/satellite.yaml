@@ -1,0 +1,14 @@
+name: satellite
+num_classes: 2
+records_jsonl: ${hydra:runtime.cwd}/data/processed/satellite/records.jsonl
+
+seg_image_key: provenance.path
+seg_mask_key: null
+generate_synthetic_mask: true
+
+encoder: clip_vit_b32
+segmenter: deeplabv3
+tile: 512
+overlap: 64
+crs: keep
+metrics: [iou_buildings, f1_roads]

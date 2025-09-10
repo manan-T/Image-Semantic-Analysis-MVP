@@ -1,8 +1,9 @@
 import os
 import tempfile
+
 import numpy as np
-from PIL import Image
 import pytest
+from PIL import Image
 
 from drshym.ingest import (
     load_dicom,
@@ -13,11 +14,13 @@ from drshym.ingest import (
 pydicom = pytest.importorskip("pydicom")
 rasterio = pytest.importorskip("rasterio")
 
+
 def _make_fake_dicom(path: str, h: int = 64, w: int = 64):
+    import datetime
+
+    import numpy as np
     from pydicom.dataset import Dataset, FileDataset
     from pydicom.uid import ExplicitVRLittleEndian, generate_uid
-    import datetime
-    import numpy as np
 
     # --- File Meta (required) ---
     file_meta = Dataset()
@@ -31,7 +34,7 @@ def _make_fake_dicom(path: str, h: int = 64, w: int = 64):
         path,
         {},
         file_meta=file_meta,
-        preamble=b"\x00" * 128,   # EXACTLY 128 zero bytes
+        preamble=b"\x00" * 128,  # EXACTLY 128 zero bytes
     )
 
     # SOP / modality
@@ -40,8 +43,8 @@ def _make_fake_dicom(path: str, h: int = 64, w: int = 64):
 
     # Timestamps (DICOM-friendly)
     now = datetime.datetime.now()
-    ds.ContentDate = now.strftime("%Y%m%d")   # YYYYMMDD
-    ds.ContentTime = now.strftime("%H%M%S")   # HHMMSS
+    ds.ContentDate = now.strftime("%Y%m%d")  # YYYYMMDD
+    ds.ContentTime = now.strftime("%H%M%S")  # HHMMSS
 
     # Image geometry + pixel module
     ds.Rows = h
@@ -68,8 +71,9 @@ def _make_fake_dicom(path: str, h: int = 64, w: int = 64):
 def _make_fake_geotiff(path: str, h: int = 64, w: int = 64, c: int = 3):
     import rasterio
     from rasterio.transform import from_origin
+
     data = (np.random.rand(c, h, w) * 1000).astype(np.float32)
-    transform = from_origin(0, 0, 1, 1) # 1m per pixel dummy
+    transform = from_origin(0, 0, 1, 1)  # 1m per pixel dummy
     with rasterio.open(
         path,
         "w",
@@ -82,7 +86,8 @@ def _make_fake_geotiff(path: str, h: int = 64, w: int = 64, c: int = 3):
         transform=transform,
     ) as dst:
         dst.write(data)
-        
+
+
 def test_dicom_loader_roundtrip():
     with tempfile.TemporaryDirectory() as d:
         f = os.path.join(d, "a.dcm")
@@ -90,7 +95,8 @@ def test_dicom_loader_roundtrip():
         img, rec = load_dicom(f)
         assert img.ndim == 2 and img.dtype == np.uint8
         assert rec.domain == "medical" and rec.channel_schema == "L"
-        
+
+
 def test_geotiff_loader_roundtrip():
     with tempfile.TemporaryDirectory() as d:
         f = os.path.join(d, "a.tif")
@@ -98,8 +104,6 @@ def test_geotiff_loader_roundtrip():
         img, rec = load_geotiff(f)
         assert img.ndim == 3 and img.shape[2] >= 1
         assert rec.domain == "satellite" and rec.crs is not None
-
-
 
 
 def test_industrial_loader_roundtrip():

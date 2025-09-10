@@ -1,0 +1,6 @@
+- task=seg
+- domain=satellite
+- train.overfit_small=true
+- train.epochs=20
+- train.lr=5e-3
+- train.batch_size=2

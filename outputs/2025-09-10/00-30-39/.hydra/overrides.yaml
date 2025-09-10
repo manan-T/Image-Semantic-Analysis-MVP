@@ -1,0 +1,15 @@
+- task=seg
+- domain=medical
+- train.overfit_small=true
+- train.epochs=120
+- train.batch_size=1
+- train.lr=3e-3
+- train.weight_decay=0
+- train.amp=false
+- train.image_size=256
+- augment.hflip_p=0
+- train.num_workers=0
+- train.train_subset=8
+- train.val_subset=2
+- model.seg_channels=[64,128,256,512]
+- domain.loss=dice_ce

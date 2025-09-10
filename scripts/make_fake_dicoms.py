@@ -1,8 +1,10 @@
+import datetime as dt
 from pathlib import Path
+
 import numpy as np
 from pydicom.dataset import Dataset, FileDataset
 from pydicom.uid import ExplicitVRLittleEndian, generate_uid
-import datetime as dt
+
 
 def make_fake_dicom(path: Path, h: int = 1024, w: int = 1024):
     # File Meta
@@ -12,7 +14,7 @@ def make_fake_dicom(path: Path, h: int = 1024, w: int = 1024):
     file_meta.MediaStorageSOPInstanceUID = generate_uid()
     file_meta.ImplementationClassUID = generate_uid()
 
-    ds = FileDataset(str(path), {}, file_meta=file_meta, preamble=b"\0"*128)
+    ds = FileDataset(str(path), {}, file_meta=file_meta, preamble=b"\0" * 128)
     ds.SOPInstanceUID = generate_uid()
     ds.Modality = "CR"
 
@@ -38,6 +40,7 @@ def make_fake_dicom(path: Path, h: int = 1024, w: int = 1024):
     ds.is_little_endian = True
     ds.is_implicit_VR = False
     ds.save_as(str(path), enforce_file_format=True)
+
 
 if __name__ == "__main__":
     out = Path("data/raw/medical")

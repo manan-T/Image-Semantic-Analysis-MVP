@@ -1,0 +1,4 @@
+- task=seg
+- domain=medical
+- train.num_workers=0
+- train.epochs=1

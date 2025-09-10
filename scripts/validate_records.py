@@ -1,20 +1,35 @@
-import json, sys
+# scripts/validate_records.py
+import json
+import sys
 from pathlib import Path
+
 from drshym.ingest.schema import DrShymRecord
 
-okay = True
-for dom in ["medical", "satellite", "industrial"]:
-    p = Path(f"data/processed/{dom}/records.jsonl")
-    if not p.exists():
-        print(f"[WARN] {dom}: no records.jsonl")
-        okay = False
-        continue
-    cnt = 0
-    for line in p.open():
-        DrShymRecord(**json.loads(line))  # raises if invalid
-        cnt += 1
-    print(f"[OK] {dom}: {cnt} records")
-    if cnt < 20:
-        print(f"[FAIL] {dom}: < 20") ; okay = False
+DOMAINS = ["medical", "satellite", "industrial"]
 
-sys.exit(0 if okay else 1)
+
+def main():
+    ok = True
+    for dom in DOMAINS:
+        path = Path(f"data/processed/{dom}/records.jsonl")
+        if not path.exists():
+            print(f"[WARN] {dom}: missing data/processed/{dom}/records.jsonl")
+            ok = False
+            continue
+
+        count = 0
+        with path.open() as f:
+            for line in f:
+                DrShymRecord(**json.loads(line))  # raises if invalid
+                count += 1
+
+        status = "OK" if count >= 20 else "FAIL"
+        print(f"[{status}] {dom}: {count} records (need >= 20)")
+        if count < 20:
+            ok = False
+
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    main()

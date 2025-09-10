@@ -1,5 +1,6 @@
 from drshym.ingest.schema import DrShymRecord
 
+
 def test_schema_roundtrip():
     rec = DrShymRecord(
         image_id="id-123",

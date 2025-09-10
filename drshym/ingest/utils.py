@@ -1,21 +1,24 @@
 from __future__ import annotations
+
 import hashlib
+
 import numpy as np
-from typing import Tuple
 
 try:
-    import pydicom # type: ignore
-except Exception: # pragma: no cover
+    import pydicom  # type: ignore
+except Exception:  # pragma: no cover
     pydicom = None
 
 
 WINDOW_PRESETS = {
-    "lung": (1500, -600), # (width, level)
+    "lung": (1500, -600),  # (width, level)
     "mediastinum": (350, 40),
 }
 
+
 def sha256_bytes(x: bytes) -> str:
     return hashlib.sha256(x).hexdigest()
+
 
 def to_uint8(img: np.ndarray) -> np.ndarray:
     arr = img.astype(np.float32)
@@ -25,6 +28,7 @@ def to_uint8(img: np.ndarray) -> np.ndarray:
     arr = (arr - mn) / (mx - mn)
     return (arr * 255.0 + 0.5).astype(np.uint8)
 
+
 def apply_windowing(img: np.ndarray, preset: str = "lung") -> np.ndarray:
     """Apply window width/level (medical)."""
     width, level = WINDOW_PRESETS.get(preset, WINDOW_PRESETS["lung"])
@@ -32,17 +36,23 @@ def apply_windowing(img: np.ndarray, preset: str = "lung") -> np.ndarray:
     arr = np.clip(img, lo, hi)
     return to_uint8(arr)
 
+
 def anonymize_dicom(ds) -> None:
     """Basic PHI scrub hook (caller must save the dataset)."""
     sensitive = [
-        "PatientName", "PatientID", "PatientBirthDate", "PatientSex",
-        "InstitutionName", "ReferringPhysicianName",
+        "PatientName",
+        "PatientID",
+        "PatientBirthDate",
+        "PatientSex",
+        "InstitutionName",
+        "ReferringPhysicianName",
     ]
     for tag in sensitive:
         if tag in ds:
             ds.data_element(tag).value = "REDACTED"
 
-def tile_image(img: np.ndarray, tile: int = 512, overlap: int = 64) -> Tuple[np.ndarray, list]:
+
+def tile_image(img: np.ndarray, tile: int = 512, overlap: int = 64) -> tuple[np.ndarray, list]:
     """Return tiles [N, tile, tile, C] (or [N, tile, tile]) and list of (y, x)."""
     if img.ndim == 2:
         h, w = img.shape
@@ -55,9 +65,11 @@ def tile_image(img: np.ndarray, tile: int = 512, overlap: int = 64) -> Tuple[np.
     tiles, coords = [], []
     for y in ys:
         for x in xs:
-            patch = img[y:y+tile, x:x+tile] if c is None else img[y:y+tile, x:x+tile, :]
+            patch = (
+                img[y : y + tile, x : x + tile] if c is None else img[y : y + tile, x : x + tile, :]
+            )
             ph, pw = patch.shape[:2]
-            if ph < tile or pw < tile: # pad edge tiles
+            if ph < tile or pw < tile:  # pad edge tiles
                 pad_h, pad_w = tile - ph, tile - pw
                 if c is None:
                     patch = np.pad(patch, ((0, pad_h), (0, pad_w)), mode="edge")

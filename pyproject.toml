@@ -2,7 +2,6 @@
 requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
-
 [project]
 name = "drshym"
 version = "0.1.0"
@@ -20,7 +19,6 @@ dependencies = [
     "tqdm>=4.66",
 ]
 
-
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
@@ -28,11 +26,14 @@ dev = [
     "ruff>=0.5",
 ]
 
-
-[tool.pytest.ini_options]
-pythonpath = ["."]
-addopts = "-q"
-
 [tool.setuptools]
 packages = ["drshym"]
 include-package-data = true
+
+# --- updated pytest/coverage config ---
+[tool.pytest.ini_options]
+addopts = "-q --cov=drshym --cov-report=term-missing"
+
+[tool.coverage.report]
+fail_under = 75
+show_missing = true

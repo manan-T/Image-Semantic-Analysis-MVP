@@ -1,0 +1,3 @@
+- task=seg
+- domain=medical
+- train.epochs=5

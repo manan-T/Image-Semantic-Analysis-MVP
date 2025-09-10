@@ -1,0 +1,4 @@
+- task=det
+- domain=industrial
+- train.epochs=5
+- model.det.grid_size=14

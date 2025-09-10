@@ -1,0 +1,53 @@
+defaults:
+  - domain: medical
+  - _self_
+
+seed: 1337
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+mlflow:
+  experiment: ${domain.name}_${task}
+  tracking_uri: "file:./mlruns"
+
+# Task can be: seg or det
+task: seg
+
+train:
+  val_ratio: 0.3        # used when val_count/train_count not set
+  val_count: null       
+  train_count: null
+
+  epochs: 5
+  batch_size: 4
+  num_workers: 4
+  lr: 1e-3
+  weight_decay: 1e-4
+  overfit_small: false # set true to verify learning
+  train_subset: 48     # used only if overfit_small=true
+  val_subset: 24
+  image_size: 256      # images will be resized to square for simplicity
+  amp: true
+  save_top_k: 1
+
+model:
+  encoder: resnet18 # resnet18 | clip_vit_b32 | dinov2_vits14 (optional)
+  freeze_encoder: false
+  in_channels: 3
+  # Segmentation only
+  seg_channels: [64, 128, 256, 512]
+  num_classes: ${domain.num_classes}
+  # Detection only
+  det:
+    grid_size: 14 # SxS grid
+    num_classes: ${domain.num_classes}
+
+augment:
+  # kept simple & light for tiny overfit runs
+  hflip_p: 0.5
+  brightness: 0.0
+  contrast: 0.0
+
+optimizer: adamw

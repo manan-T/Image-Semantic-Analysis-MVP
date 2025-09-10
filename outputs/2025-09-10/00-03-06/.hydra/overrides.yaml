@@ -1,0 +1,4 @@
+- task=seg
+- domain=satellite
+- train.epochs=5
+- train.num_workers=4

@@ -1,0 +1,9 @@
+line-length = 100
+target-version = "py311"
+fix = true
+
+[format]
+quote-style = "double"
+
+[lint]
+extend-select = ["E", "F", "I", "UP", "B"]

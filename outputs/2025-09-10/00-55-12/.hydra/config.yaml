@@ -1,0 +1,57 @@
+domain:
+  name: medical
+  num_classes: 2
+  records_jsonl: ${hydra:runtime.cwd}/data/processed/medical/records.jsonl
+  val_records_jsonl: ${hydra:runtime.cwd}/data/processed/medical/records_val.jsonl
+  seg_image_key: provenance.path
+  seg_mask_key: null
+  generate_synthetic_mask: true
+  encoder: dino_v2_small
+  segmenter: unet
+  image_window: lung
+  augment: heavy
+  loss: dice
+  metrics:
+  - dice
+  - miou
+  - sensitivity
+  policy: null
+  require_reviewer_for_clinical_flags: true
+seed: 13
+mlflow:
+  experiment: ${domain.name}_${task}
+  tracking_uri: file:./mlruns
+task: seg
+train:
+  val_ratio: 0.3
+  val_count: null
+  train_count: null
+  epochs: 150
+  batch_size: 1
+  num_workers: 0
+  lr: 0.01
+  weight_decay: 0
+  overfit_small: true
+  train_subset: 8
+  val_subset: 2
+  image_size: 256
+  amp: false
+  save_top_k: 1
+model:
+  encoder: resnet18
+  freeze_encoder: false
+  in_channels: 3
+  seg_channels:
+  - 16
+  - 32
+  - 64
+  - 128
+  num_classes: ${domain.num_classes}
+  det:
+    grid_size: 14
+    num_classes: ${domain.num_classes}
+augment:
+  hflip_p: 0
+  brightness: 0.0
+  contrast: 0.0
+optimizer: adamw
