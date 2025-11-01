@@ -1,20 +1,49 @@
-# virtualenvs & python cache
+# --- Python env / cache ---
 .venv/
 venv/
 __pycache__/
 *.pyc
+*.pyo
+.ipynb_checkpoints/
 
-# build/packaging
+# --- Build/packaging ---
 *.egg-info/
 dist/
 build/
 
-# data and artifacts
-.data/
+# --- Big data & artifacts (KEEP OUT OF GIT) ---
 data/
+outputs/
+mlruns/
+checkpoints/
+exports/
+exports_*/
+triton_models/
+predictions/
+preds_*/
+runs/
 artifacts/
+logs/
+tensorboard/
+wandb/
 
-# OS/editor noise
+# --- Model / array / archive binaries ---
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.tflite
+*.h5
+*.npz
+*.npy
+*.tar
+*.tar.gz
+*.zip
+*.7z
+*.tiff
+*.tif
+
+# --- OS/IDE noise ---
 .DS_Store
 .idea/
 .vscode/

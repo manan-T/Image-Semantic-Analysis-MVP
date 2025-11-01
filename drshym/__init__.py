@@ -1,3 +1,2 @@
-__all__ = [
-    "ingest",
-]
+__all__ = ["ckpt"]
+__version__ = "0.1.0"

@@ -1,3 +1,4 @@
+# configs/default.yaml
 defaults:
   - domain: medical
   - _self_
@@ -7,6 +8,8 @@ seed: 1337
 hydra:
   run:
     dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  job:
+    chdir: true   # Hydra will cd into the run dir; we compensate using ${hydra:runtime.cwd} below.
 
 mlflow:
   experiment: ${domain.name}_${task}
@@ -16,38 +19,59 @@ mlflow:
 task: seg
 
 train:
-  val_ratio: 0.3        # used when val_count/train_count not set
-  val_count: null       
+  swa: true          # enable/disable SWA
+  swa_start: 0.75    # fraction of epochs to begin SWA
+  swa_lr: 1e-4 
+  early_stop_patience: 8
+  val_ratio: 0.3
+  val_count: null
   train_count: null
-
   epochs: 5
   batch_size: 4
   num_workers: 4
-  lr: 1e-3
-  weight_decay: 1e-4
-  overfit_small: false # set true to verify learning
-  train_subset: 48     # used only if overfit_small=true
+  lr: 0.001
+  weight_decay: 0.0001
+  overfit_small: false
+  train_subset: 48
   val_subset: 24
-  image_size: 256      # images will be resized to square for simplicity
+  image_size: 256
   amp: true
-  save_top_k: 1
+  save_top_k: 1 
+  dynamic_fg_weight: true
+  prior_warmup_epochs: 1
+  lambda_entropy: 0.01
 
 model:
-  encoder: resnet18 # resnet18 | clip_vit_b32 | dinov2_vits14 (optional)
+  encoder: resnet18          # (unused by the simple UNet but kept for consistency)
   freeze_encoder: false
   in_channels: 3
-  # Segmentation only
   seg_channels: [64, 128, 256, 512]
   num_classes: ${domain.num_classes}
-  # Detection only
   det:
-    grid_size: 14 # SxS grid
+    grid_size: 14
     num_classes: ${domain.num_classes}
 
 augment:
-  # kept simple & light for tiny overfit runs
   hflip_p: 0.5
   brightness: 0.0
   contrast: 0.0
 
 optimizer: adamw
+
+domain:
+  name: medical
+  num_classes: 2
+  records_jsonl: ${hydra:runtime.cwd}/data/processed/medical/records.jsonl
+  val_records_jsonl: ${hydra:runtime.cwd}/data/processed/medical/records_val.jsonl
+  seg_image_key: image_path
+  seg_mask_key: mask_path
+  generate_synthetic_mask: false
+  encoder: dino_v2_small
+  segmenter: unet
+  image_window: null
+  augment: heavy
+  loss: dice_ce
+  metrics: [dice, miou, sensitivity]
+  policy: null
+  require_reviewer_for_clinical_flags: true
+  fg_weight: 1.0

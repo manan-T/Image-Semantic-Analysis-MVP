@@ -1,0 +1,3 @@
+{"image_path": "samples/medical.jpg", "mask_path": "samples/medical_mask.png"}
+{"image_path": "samples/satellite.jpg", "mask_path": "samples/satellite_mask.png"}
+{"image_path": "samples/industrial.jpg", "mask_path": "samples/industrial_mask.png"}

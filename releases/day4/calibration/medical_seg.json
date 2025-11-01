@@ -1,0 +1,17 @@
+{
+  "ckpt": "outputs/2025-09-12/00-25-13/checkpoints/best_miou_0.2789.pth",
+  "image_size": 384,
+  "bins": 15,
+  "ece_before": 0.17750972509384155,
+  "ece_after": 0.11308325082063675,
+  "ece_reduction_pct": 36.29461666911228,
+  "brier_before": 0.2826675474643707,
+  "brier_after": 0.24215182662010193,
+  "temperature": 4.798591613769531,
+  "recommended_thr": 0.45,
+  "post": {
+    "type": "lcc_erode",
+    "erode_k": 3,
+    "erode_iter": 1
+  }
+}

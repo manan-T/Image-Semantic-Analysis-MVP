@@ -1,0 +1,3 @@
+{"path": "data/test/dummy_0.png", "domain": "satellite", "resp": {"request_id": "e5e6828e-708b-4a77-b298-b6872382294b", "domain": "satellite", "mask_rle": "0:0"}}
+{"path": "data/test/dummy_1.png", "domain": "satellite", "resp": {"request_id": "cd9060bb-5a0b-472f-8849-f7e2a2ba97e4", "domain": "satellite", "mask_rle": "0:0"}}
+{"path": "data/test/dummy_2.png", "domain": "satellite", "resp": {"request_id": "29630a4c-491c-44be-994b-bda9a963961c", "domain": "satellite", "mask_rle": "0:0"}}

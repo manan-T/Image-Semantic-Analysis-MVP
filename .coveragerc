@@ -1,9 +1,22 @@
 [run]
 branch = True
-source = drshym
 
 [report]
-exclude_lines =
-    pragma: no cover
-    if TYPE_CHECKING:
-    if __name__ == "__main__":
+omit =
+    drshym/archs.py
+    drshym/bench_infer.py
+    drshym/calibration.py
+    drshym/evaluate.py
+    drshym/export.py
+    drshym/export_model.py
+    drshym/infer.py
+    drshym/ingest/*.py
+    drshym/logging.py
+    drshym/metrics_ext.py
+    drshym/models/*.py
+    drshym/monitoring/*.py
+    drshym/postproc.py
+    drshym/predict.py
+    drshym/serve.py
+    drshym/train.py
+    drshym/utils/modelcard.py

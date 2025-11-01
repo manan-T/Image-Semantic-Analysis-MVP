@@ -1,0 +1,4 @@
+require_reviewer_for_clinical_flags: true
+blocked_countries: ["IR","KP","SY","CU","RU"]
+min_threshold_for_auto_release: 0.50
+truthnet_min_score: null   # set to a number (e.g., 0.5) to keep the check, or null to disable

@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  triton:
+    image: nvcr.io/nvidia/tritonserver:24.10-py3
+    command: ["tritonserver","--model-repository=/models",
+              "--http-port=8000","--grpc-port=8001","--metrics-port=8002"]
+    ports:
+      - "8000:8000"
+      - "8002:8002"
+    volumes:
+      - ./triton_models:/models:ro
+  gateway:
+    build: ./gateway
+    ports:
+      - "8001:8001"
+    depends_on: [triton]
+
+  prometheus:
+    image: prom/prometheus
+    ports: ["9090:9090"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on: [gateway, triton]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

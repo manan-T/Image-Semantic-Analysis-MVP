@@ -1,0 +1,5 @@
+[JsonlSegDataset] Loaded 6 samples from /home/manan/mtiwari3/DrShym/data/processed/medical/records_val_with_masks.jsonl
+  using keys: image_key='provenance.path', mask_key='mask_path'
+  stats: total_lines=6, with_image_field=6, image_files_exist=6, with_mask_field=6, mask_files_exist=6
+Dice: 0.4123 | mIoU: 0.2680 | Sensitivity: 0.5451
+Per-case CSV saved to: eval_thr_0.50_precision/per_case_metrics.csv
