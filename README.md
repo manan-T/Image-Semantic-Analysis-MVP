@@ -1,26 +1,60 @@
-# DrShym: Image Semantic Analysis MVP
+# DrShym — Image Semantic Analysis Engine (MVP)
+
+[![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)]()
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Tests](https://github.com/<your-username>/DrShym/actions/workflows/tests.yml/badge.svg)]()
+[![Made with PyTorch](https://img.shields.io/badge/Made%20with-PyTorch-red)]()
+
+> **DrShym** is a modular semantic analysis engine that parses, segments, detects, and explains visual scenes across **medical**, **satellite**, and **industrial** domains.
+> Built for reproducibility, modularity, and real-time inference on-prem or in VPC.
 
 ## Overview
-DrShym is AllyIn’s image semantic analysis engine.  
-It parses, segments, detects, and describes objects across three critical domains:
 
-- **Medical imaging**: chest X-ray triage, lesion segmentation  
-- **Satellite/remote sensing**: building footprint segmentation, road extraction  
-- **Industrial QC (hard mode)**: PCB or turbine blade defect detection
+**DrShym (Doctor-Shym)** is a cross-domain image semantic analysis engine.  
+It unifies **segmentation**, **detection**, and **description** under a shared ontology spanning three critical domains:
 
-The MVP is designed to be **production-ready**, reproducible, and portable (on-prem or VPC).  
-It integrates with AllyIn’s governance stack: NexusOne orchestration, MemoSynth memory, TruthNet verification, and FortiCore policy:contentReference[oaicite:2]{index=2}.
+- **Medical Imaging** — chest X-ray triage, lesion segmentation  
+- **Satellite / Remote Sensing** — building footprint segmentation, road extraction  
+- **Industrial Quality Control** — PCB and turbine blade defect detection
+
+The MVP demonstrates a **production-ready**, **portable**, and **reproducible** pipeline suitable for on-prem or VPC deployments.
+
+---
+
+## Architecture
+
+The MVP follows a layered, modular design:
+
+- **Ingest Layer** — DICOM, GeoTIFF, PNG/TIFF loaders; normalization (windowing, CRS, tiling)
+- **Ontology & Schema** — Shared `DrShymRecord v0.1` schema (provenance, modality, CRS, label set)
+- **Model Layer** — DINOv2 / CLIP encoders; UNet / DeepLabv3 segmentation heads; YOLO detection heads
+- **Reasoning & Verification** — TruthNet sanity checks, MemoSynth retrieval, FortiCore compliance gates
+- **Serving Layer** — FastAPI + gRPC gateway; Triton / TorchServe backend; Prometheus metrics; MLflow logging
 
 ---
 
-## Architecture (MVP)
-- **Ingest Layer**: DICOM, GeoTIFF, PNG/TIFF loaders; normalization (windowing, CRS, tiling).  
-- **Ontology & Schema**: Shared `DrShymRecord v0.1` with provenance, modality, CRS, and label set.  
-- **Model Layer**: DINOv2/CLIP encoders, UNet/DeepLabv3 segmentation heads, YOLO detection heads.  
-- **Reasoning & Verification**: TruthNet sanity checks, MemoSynth retrieval, FortiCore compliance gates.  
-- **Serving**: FastAPI gateway + gRPC, Triton/TorchServe backends, Prometheus metrics, MLflow tracking:contentReference[oaicite:3]{index=3}.
+## Repository Structure
+```
+drshym/
+├── configs/ # Hydra/YAML configs per domain
+├── drshym/ # Core library modules
+├── serve/ # API, Triton/TorchServe backends
+├── scripts/ # Training, inference, and demo scripts
+├── tests/ # Unit and integration tests
+├── docs/ # Model cards, dataset cards, risk register
+└── samples/ # Small demo images
+```
 
----
+
+## Installation
+
+```bash
+git clone https://github.com/<your-username>/DrShym.git
+cd DrShym
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+```
 
 ## Quick Bootstrap (≤ 2 hours)
 
